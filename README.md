@@ -366,3 +366,6 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 > *Kairos (καιρός) — the supreme moment of action. Kairon — the fundamental unit of causal time.*
+### Verify the cache offline
+
+Run `python -m pytest -q` after installing the development dependencies. The default test suite uses synthetic data, deterministic hash embeddings, and stub reranking; it does not measure hosted embeddings or production RAG quality. Exact L1 keys and aliases promoted from L2 share the configured LRU capacity; evicting an L1 alias leaves its L2 entry available until invalidated.

@@ -98,9 +98,7 @@ class SemanticCache:
 
         # L1: exact hash key — always promote/update
         key = self._exact_key(entry.query_text)
-        self._l1[key] = entry
-        if len(self._l1) > self.l1_max_size:
-            self._l1.popitem(last=False)  # LRU eviction
+        self._promote_l1(key, entry)
 
         # L2: FAISS vector index — check for existing entry to avoid duplicates
         existing_idx = None
@@ -168,12 +166,19 @@ class SemanticCache:
                         entry, score = candidates[r.index]
                         entry.record_access()
                         # Promote to L1
-                        self._l1[self._exact_key(query_text)] = entry
+                        self._promote_l1(key, entry)
                         self._hit_count += 1
                         return entry, CacheTier.L2
 
         self._miss_count += 1
         return None, CacheTier.MISS
+
+    def _promote_l1(self, key: str, entry: CachedEntry) -> None:
+        """Refresh recency and apply the same capacity limit to exact keys and aliases."""
+        self._l1[key] = entry
+        self._l1.move_to_end(key)
+        if len(self._l1) > self.l1_max_size:
+            self._l1.popitem(last=False)
 
     def search_top_k(self, embedding: np.ndarray, k: int = 5) -> list[tuple[CachedEntry, float]]:
         """Return top-k semantically similar entries with scores (for causal scoring)."""
