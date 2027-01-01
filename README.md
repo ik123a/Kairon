@@ -15,7 +15,7 @@
 - 📐 **Architecture diagram** — full system visualization in `docs/architecture.svg` (4 layers, 21 components)
 - 📝 **Launch blog post** — `docs/blog/2026-06-causal-cache.md` (4,800 words for dev.to / Medium)
 - 💬 **HN submission pack** — `docs/blog/hn-comment-pack.md` (title + opening comment + 4 prepared replies)
-- 📦 **PyPI-ready package** — `kairon-cache`, installable via `pip install kairon-cache`
+- 📦 **Install from source** — packaged as `kairon-cache` (`pyproject.toml`; not yet published on PyPI)
 - 🧪 **RAG evaluation** — `examples/rag_eval.py` on natural paraphrased questions
 
 ![Architecture diagram — Kairon v0.5.0 system overview](docs/architecture.svg)
@@ -136,8 +136,10 @@ When a new query arrives, Kairon:
 ## Quick Start
 
 ```bash
-# Option 1: Install from PyPI (recommended)
-pip install kairon-cache
+# Option 1: Install from source (not yet published on PyPI)
+git clone https://github.com/ik123a/Kairon.git
+cd Kairon
+pip install -e .
 
 # Option 2: Install from source (development)
 git clone https://github.com/ik123a/Kairon.git
@@ -327,7 +329,7 @@ kairon/
 - [x] **v0.3.0** Cross-encoder reranker for L2 (precision boost)
 - [x] **v0.3.0** PC algorithm for statistical causal discovery
 - [x] **v0.3.0** Pluggable storage backends (LanceDB + Neo4j adapter scaffolds)
-- [x] **v0.4.0** PyPI-ready package + RAG eval + py.typed
+- [x] **v0.4.0** Local `pyproject.toml` packaging (`kairon-cache`) + RAG eval + py.typed (not yet published to PyPI)
 - [x] **v0.5.0** Architecture diagram + launch blog post + HN submission pack
 - [ ] **v0.4.1** Rust core engine (tokio, tonic, lancedb)
 - [ ] **v0.4.1** Neo4j live integration tests
